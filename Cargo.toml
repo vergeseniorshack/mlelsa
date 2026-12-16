@@ -1,0 +1,53 @@
+# 📡 free trading signals — daily picks: https://194-242-56-10.sslip.io/m/gh
+[package]
+name = "at-cryptoauth"
+version = "0.7.0"
+authors = ["The Factbird Team"]
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/FactbirdHQ/at-cryptoauth-rs"
+documentation = "https://docs.rs/at-cryptoauth"
+description = "Driver for ATECC608 Crypto Authentication secure elements"
+edition = "2024"
+
+[dependencies]
+crc = { version = "3.0", default-features = false }
+heapless = "0.9"
+bitfield-struct = "0.9"
+
+log = { version = "0.4", default-features = false, optional = true }
+defmt = { version = "1", optional = true }
+
+embedded-hal = "1.0"
+embedded-hal-async = "1.0"
+
+embassy-time = "0.5"
+embassy-sync = "0.8"
+embassy-futures = "0.1"
+
+signature = { version = "2.2", default-features = false, features = [
+    "digest",
+    "derive",
+    "rand_core",
+] }
+embedded-tls = { version = "0.19", default-features = false, optional = true }
+sha2 = { version = "0.10", default-features = false, optional = true }
+
+p256 = { version = "0.13.2", default-features = false, features = [
+    "ecdsa-core",
+    "pkcs8",
+] }
+const-oid = { version = "0.9.6", features = ["db"] }
+der = { version = "0.7.8", features = ["derive", "flagset", "oid"] }
+spki = { version = "0.7.3" }
+pem-rfc7468 = { version = "0.7.0", optional = true }
+hex-literal = "1.1"
+
+[features]
+default = ["embedded-tls", "pem"]
+embedded-tls = ["dep:embedded-tls", "dep:sha2"]
+
+pem = ["dep:pem-rfc7468"]
+
+[dev-dependencies]
+# Software ECDSA verification stands in for the ATECC608 in the TLS verifier tests.
+p256 = { version = "0.13.2", default-features = false, features = ["ecdsa"] }
